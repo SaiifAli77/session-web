@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Achievement: The Science and The Art</title>
+  <meta name="description" content="A cinematic journey into what drives the extraordinary.">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 3D Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Scroll Spacer -->
+  <div id="scroll-spacer"></div>
+
+  <!-- ===== OVERLAY SECTIONS ===== -->
+
+  <!-- Section 1: Hero -->
+  <div class="overlay-section" id="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="hero-title-main">ACHIEVEMENT</span>
+        <div class="hero-rule"></div>
+        <span class="hero-title-sub">THE SCIENCE AND THE ART</span>
+      </h1>
+      <div class="scroll-indicator">
+        <span>Scroll to begin</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Taglines -->
+  <div class="overlay-section" id="taglines-section">
+    <div class="tagline" id="tagline-1">What drives the extraordinary?</div>
+    <div class="tagline" id="tagline-2">The answer is closer than you think</div>
+    <div class="tagline" id="tagline-3">Some called it luck. But what if you could create luck?</div>
+    <div class="tagline" id="tagline-4">It was never about talent.</div>
+  </div>
+
+  <!-- Section 3: Typewriter Challenge -->
+  <div class="overlay-section" id="typewriter-section">
+    <div class="typewriter-container">
+      <p class="typewriter-text" id="typewriter-text"></p>
+      <span class="typewriter-cursor"></span>
+    </div>
+  </div>
+
+  <!-- Section 4: Book Constellation -->
+  <div class="overlay-section" id="books-section">
+    <div class="books-label">The Reading List</div>
+    <div id="book-labels-container"></div>
+  </div>
+
+  <!-- Section 5: So Much More -->
+  <div class="overlay-section" id="more-section">
+    <div class="more-text">...and so much more</div>
+  </div>
+
+  <!-- Section 6: Final (Countdown + Presenter) -->
+  <div class="overlay-section" id="final-section">
+    <div class="final-container">
+      <div class="countdown-container">
+        <div class="countdown-label">THE MOMENT APPROACHES</div>
+        <div class="countdown-timer" id="countdown-timer">
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-days">00</span>
+            <span class="countdown-name">DAYS</span>
+          </div>
+          <div class="countdown-separator">:</div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-hours">00</span>
+            <span class="countdown-name">HRS</span>
+          </div>
+          <div class="countdown-separator">:</div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-mins">00</span>
+            <span class="countdown-name">MIN</span>
+          </div>
+          <div class="countdown-separator">:</div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-secs">00</span>
+            <span class="countdown-name">SEC</span>
+          </div>
+        </div>
+        <div class="countdown-date">APRIL 10, 2026</div>
+      </div>
+      <div class="presenter-container">
+        <div class="presenter-lines"></div>
+        <div class="presenter-by">presented by</div>
+        <div class="presenter-name">SAIF ALI</div>
+        <div class="presenter-lines"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

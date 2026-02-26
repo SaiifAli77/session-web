@@ -1,0 +1,5 @@
+.claude/
+.playwright-mcp/
+nul
+node_modules/
+particles.js
