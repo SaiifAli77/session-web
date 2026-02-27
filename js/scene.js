@@ -14,7 +14,7 @@ export function createScene(container, tierSettings) {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(tierSettings.pixelRatio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.8;
+  renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
@@ -33,7 +33,7 @@ export function createScene(container, tierSettings) {
   camera.position.set(0, 0, 50);
 
   // Lights
-  const ambientLight = new THREE.AmbientLight(0x222222, 0.5);
+  const ambientLight = new THREE.AmbientLight(0x333333, 0.8);
   scene.add(ambientLight);
 
   const accentPointLight = new THREE.PointLight(0xEDE0D0, 2.0, 120);
@@ -61,9 +61,9 @@ export function createScene(container, tierSettings) {
       window.innerWidth * bloomResMultiplier,
       window.innerHeight * bloomResMultiplier
     ),
-    1.0,  // strength
+    0.8,  // strength
     0.4,  // radius
-    0.2   // threshold
+    0.35  // threshold
   );
   composer.addPass(bloomPass);
 

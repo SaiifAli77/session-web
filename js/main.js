@@ -6,6 +6,7 @@ import { setupSections } from './sections.js';
 import { setupTypewriter } from './typewriter.js';
 import { setupCountdown } from './countdown.js';
 import { createAirplane } from './airplane.js';
+import { setupAudio } from './audio.js';
 
 // Detect performance tier
 const tier = getPerformanceTier();
@@ -19,23 +20,27 @@ const sceneObj = createScene(container, settings);
 const books = createBooks(sceneObj.scene, sceneObj.camera, settings);
 
 // Init bokeh system with book exclusion zones
-const bokeh = createBokeh(sceneObj.scene, settings, books.bookPositions);
+const bokeh = createBokeh(sceneObj.scene, settings, books.bookPositions, tier);
 
 // Init paper airplane
 const airplane = createAirplane(sceneObj.scene);
 
-// Init typewriter (no audio)
-const typewriter = setupTypewriter();
+// Init typewriter (stub — prose lines handled by sections.js)
+setupTypewriter();
 
 // Init scroll-driven sections + camera
-const sections = setupSections(sceneObj, bokeh, books, typewriter);
+const sections = setupSections(sceneObj, bokeh, books);
 
 // Init countdown
 setupCountdown();
 
+// Init audio (drone synthesizer)
+const audio = setupAudio();
+
 // Animation loop
 const clock = { start: performance.now() };
-const frameInterval = tier === 'low' ? 1000 / 30 : 0; // 30fps cap for low tier
+// Frame cap: 30fps for low, 45fps for mid, uncapped for high
+const frameInterval = tier === 'low' ? 1000 / 30 : tier === 'mid' ? 1000 / 45 : 0;
 let lastFrameTime = 0;
 let smoothProgress = 0;
 
@@ -63,6 +68,9 @@ function animate(now) {
 
   // Update books (idle animation, hover detection)
   books.update(elapsed, smoothProgress, sceneObj.camera);
+
+  // Update audio (scroll-linked drone)
+  audio.updateScroll(smoothProgress);
 
   // Render with post-processing
   sceneObj.composer.render();

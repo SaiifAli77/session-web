@@ -22,21 +22,21 @@ export function getTierSettings(tier) {
   const settings = {
     desktop: {
       pixelRatio: Math.min(window.devicePixelRatio, 2),
-      bokehCount: 18,
+      bokehCount: 30,
       bloomResolution: 1,
       antialias: true,
       bookTextureSize: 512,
     },
     mobile: {
       pixelRatio: Math.min(window.devicePixelRatio, 1.5),
-      bokehCount: 10,
+      bokehCount: 16,
       bloomResolution: 0.35,
       antialias: false,
       bookTextureSize: 256,
     },
     low: {
       pixelRatio: 1.0,
-      bokehCount: 6,
+      bokehCount: 8,
       bloomResolution: 0.25,
       antialias: false,
       bookTextureSize: 256,

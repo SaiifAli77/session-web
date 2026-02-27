@@ -76,9 +76,9 @@ export function createBooks(scene, camera, tierSettings) {
     const coverMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       emissive: new THREE.Color(0xFFF5EB),
-      emissiveIntensity: 0.08,
-      roughness: 0.4,
-      metalness: 0.1,
+      emissiveIntensity: 0.05,
+      roughness: 0.6,
+      metalness: 0.02,
       transparent: true,
       opacity: 0,
     });
@@ -133,6 +133,7 @@ export function createBooks(scene, camera, tierSettings) {
   const pointer = new THREE.Vector2(-999, -999);
   let activeBook = null;
   let pointerDirty = false;
+  let lastRaycastTime = 0;
 
   function onPointerMove(event) {
     const x = event.clientX || (event.touches && event.touches[0]?.clientX);
@@ -157,6 +158,16 @@ export function createBooks(scene, camera, tierSettings) {
     bookMeshes,
     bookData,
     bookPositions: positions,
+    setVisible(visible) {
+      for (const bd of bookData) {
+        bd.mesh.visible = visible;
+        if (!visible) {
+          bd.revealed = false;
+          bd.mesh.scale.set(0, 0, 0);
+          bd.coverMat.opacity = 0;
+        }
+      }
+    },
     update(time, scrollProgress, camera) {
       // Idle animation: gentle bob + subtle rotation with base tilt
       bookData.forEach((bd, i) => {
@@ -171,6 +182,7 @@ export function createBooks(scene, camera, tierSettings) {
 
       // Reveal books as camera approaches (within ~30 units)
       bookData.forEach((bd) => {
+        if (!bd.mesh.visible) return;   // skip reveal when hidden
         const dist = camera.position.z - bd.mesh.position.z;
         if (dist > 0 && dist < 30 && !bd.revealed) {
           bd.revealed = true;
@@ -181,10 +193,12 @@ export function createBooks(scene, camera, tierSettings) {
         }
       });
 
-      // Skip raycasting if pointer hasn't moved or books section not visible
+      // Skip raycasting if pointer hasn't moved, books not visible, or throttled
       const booksEl = document.getElementById('books-section');
       const booksVisible = booksEl && parseFloat(booksEl.style.opacity) > 0;
-      if (!pointerDirty || !booksVisible) return;
+      const now = performance.now();
+      if (!pointerDirty || !booksVisible || now - lastRaycastTime < 100) return;
+      lastRaycastTime = now;
       pointerDirty = false;
 
       // Raycaster for hover glow + rotation

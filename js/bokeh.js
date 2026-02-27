@@ -24,7 +24,9 @@ function isInBookZone(z) {
   return z > -75 && z < -15;
 }
 
-export function createBokeh(scene, settings, bookPositions) {
+export function createBokeh(scene, settings, bookPositions, tier) {
+  const isMobile = tier === 'low' || tier === 'mid';
+  let frameCount = 0;
   const bokehTexture = createBokehTexture();
   const spriteCount = settings.bokehCount;
 
@@ -33,24 +35,24 @@ export function createBokeh(scene, settings, bookPositions) {
     map: bokehTexture,
     color: 0xC9A87C,
     transparent: true,
-    opacity: 0.07,
-    blending: THREE.NormalBlending,
+    opacity: 0.25,
+    blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
   const creamMat = new THREE.SpriteMaterial({
     map: bokehTexture,
     color: 0xEDE0D0,
     transparent: true,
-    opacity: 0.07,
-    blending: THREE.NormalBlending,
+    opacity: 0.25,
+    blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
   const silverMat = new THREE.SpriteMaterial({
     map: bokehTexture,
     color: 0xA0A8B8,
     transparent: true,
-    opacity: 0.07,
-    blending: THREE.NormalBlending,
+    opacity: 0.25,
+    blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
 
@@ -79,8 +81,8 @@ export function createBokeh(scene, settings, bookPositions) {
     sprite.scale.set(scale, scale, 1);
     sprite.position.set(x, y, z);
 
-    // Per-sprite opacity variation (0.04 - 0.12)
-    const opacity = 0.04 + Math.random() * 0.08;
+    // Per-sprite opacity variation (0.12 - 0.30)
+    const opacity = 0.12 + Math.random() * 0.18;
     // Clone material only for opacity variation — still only 3 base colors
     sprite.material = mat.clone();
     sprite.material.opacity = opacity;
@@ -88,6 +90,7 @@ export function createBokeh(scene, settings, bookPositions) {
     sprite.userData = {
       baseX: x,
       baseY: y,
+      baseOpacity: opacity,
       offset: Math.random() * Math.PI * 2,
     };
 
@@ -98,11 +101,23 @@ export function createBokeh(scene, settings, bookPositions) {
 
   return {
     update(time, scrollProgress, camera) {
-      // Very slow subtle drift for organic feel
+      frameCount++;
+      const camZ = camera ? camera.position.z : 50;
+      // On mobile, only update opacity every 3rd frame
+      const updateOpacity = !isMobile || frameCount % 3 === 0;
+
       for (const sprite of sprites) {
         const ud = sprite.userData;
+        // Very slow subtle drift for organic feel
         sprite.position.x = ud.baseX + Math.sin(time * 0.02 + ud.offset) * 0.5;
         sprite.position.y = ud.baseY + Math.cos(time * 0.015 + ud.offset * 1.3) * 0.4;
+
+        // Distance-based brightness — sprites near camera glow brighter
+        if (updateOpacity) {
+          const dz = Math.abs(sprite.position.z - camZ);
+          const proximity = Math.max(0.3, 1.0 - dz / 60);
+          sprite.material.opacity = ud.baseOpacity * proximity;
+        }
       }
     },
   };
